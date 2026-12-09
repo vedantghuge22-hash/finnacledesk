@@ -36,10 +36,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
-2.
+2. In Module 2, I built found_rule_ids() in handbook_search.py which filters Gemini's reply to only show rule IDs that the search actually found. When I tested with "What does rule FIN-099 say?", the system searched the handbook, found no FIN-099, and correctly showed no citations for it even though Gemini might mention it. This prevents hallucinated sources by comparing extracted IDs against a set of valid IDs from the passages, ensuring the Finance team can trust every citation.
 3.
 4. When API fails, call_gemini() retries up to 3 times with exponential backoff . During my testing, the API returned 429 Too Many Requests errors and the system correctly tried 3 times before raising a error that is handled by handler.py After all retries fail the user sees a friendly apology instead of a technical error.
 5.
-6.
+6. In Module 2, search() uses cosine similarity to compare embedding vectors and finds the TOP_K=5 closest passages, returning them best-first with scores from 0 to 1. The found_rule_ids() function uses a set to check membership in O(1) time, so verifying whether FIN-099 exists takes the same time whether there are 12 rules or 1,200. The ChromaDB index stores all 12 rules with their embeddings using the cosine distance metric, which measures semantic similarity between the question and handbook passages.
 7. My first successful answer ("Reply with just: ready") used 44 total tokens (43 input, 1 output) and took 0.96 seconds. The CLI test asking "What is FinnacleDesk?" returned 79 total tokens (45 input, 34 output) in 0.68 seconds. Each token count comes directly from Gemini's usage metadata in the response never estimated, so LangSmith can calculate the exact cost of every call.
 8.
