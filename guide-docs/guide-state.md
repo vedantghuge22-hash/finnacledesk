@@ -1,6 +1,6 @@
 # Module 2: Guide State
 
-**Current stage:** Code and Test Run (Complete)
+**Current stage:** Finish (Complete)
 
 **Completed stages:**
 - Start
@@ -8,5 +8,6 @@
 - Execution Plan
 - Code Generation Plan
 - Code and Test Run
+- Finish
 
-**Next stage:** Finish (waiting for student approval)
+**Module status:** Complete - Commit 7616f5f
