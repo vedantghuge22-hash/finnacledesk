@@ -38,8 +38,8 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4. When Gemini's API fails, `call_gemini()` in `gemini_client.py` retries up to 3 times with exponential backoff (waiting 1 second, then 2 seconds). During my testing, the API returned 429 Too Many Requests errors, and the system correctly tried 3 times before raising a `GeminiAPIError` that handler.py turned into "I apologize, but I'm having trouble connecting right now." After all retries fail, the user sees a friendly apology instead of a technical error.
 5.
 6.
-7.
+7. My first successful answer ("Reply with just: ready") used 44 total tokens (43 input, 1 output) and took 0.96 seconds. The CLI test asking "What is FinnacleDesk?" returned 79 total tokens (45 input, 34 output) in 0.68 seconds. Each token count comes directly from Gemini's `usage_metadata` in the response, never estimated, so LangSmith can calculate the exact cost of every call.
 8.
