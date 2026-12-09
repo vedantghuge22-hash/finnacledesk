@@ -53,6 +53,6 @@
 - [X] Verify all checks pass, including "Handbook Index (Module 2)"
 
 ## Step 8: Write test report
-- [X] Document test results with actual output quotes
-- [X] Confirm all success criteria are met
-- [X] Report ready for student review
+- [x] Document test results with actual output quotes
+- [x] Confirm all success criteria are met
+- [x] Report ready for student review
