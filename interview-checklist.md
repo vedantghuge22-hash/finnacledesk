@@ -57,7 +57,9 @@ For each question, write two or three sentences in your own words, with one real
 
    In Module 4, I built duplicate detection using a set of (normalized_vendor, expense_date) tuples built once from earlier_claims. Building the set takes O(N) time where N is the number of earlier claims, but each duplicate check is then O(1)—a single lookup, however many claims exist. When E012 (who has 6 earlier claims) files claim EXP-0034 for UDUPI CORNER on 2026-12-08, the check runs in constant time. If E012 had 600 earlier claims, the check would still be one lookup, not 600 comparisons.
 
-7. In Module 3a, running uv run tools_check.py --as E017 took 1.74 seconds and returned 1 claim with 9 fields. The tool call itself is fast (CSV read and filter), but starting the MCP server adds setup time. Each call opens a fresh connection, which is safe (no shared state between requests) but adds latency compared to a persistent connection.
+7. My first successful answer in Module 1 ("Reply with just: ready") used 44 total tokens (43 input, 1 output) and took 0.96 seconds. The CLI test asking "What is FinnacleDesk?" returned 79 total tokens (45 input, 34 output) in 0.68 seconds. Each token count comes directly from Gemini's usage_metadata in the response, never estimated, so LangSmith can calculate the exact cost of every call.
+
+   In Module 3a, running uv run tools_check.py --as E017 took 1.74 seconds and returned 1 claim with 9 fields. The tool call itself is fast (CSV read and filter), but starting the MCP server adds setup time. Each call opens a fresh connection, which is safe (no shared state between requests) but adds latency compared to a persistent connection.
 
    In Module 3b, asking "What is the status of my last claim?" as E017 took 6.38 seconds with 2 AI calls consuming 1,181 total tokens (1,130 input, 51 output). The steps breakdown shows: AI call 1 (0.47s, 517 tokens), tool call (0.007s), AI call 2 (3.57s, 664 tokens). Most time is spent in the AI calls, not the tool, so reducing back-and-forth with better prompts would cut latency more than optimizing the CSV reads.
 
