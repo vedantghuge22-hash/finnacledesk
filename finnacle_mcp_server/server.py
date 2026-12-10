@@ -52,3 +52,63 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+import csv
+from pathlib import Path
+
+
+class GetMyExpenseClaimsInput(BaseModel):
+    """Empty input model: the tool accepts no arguments."""
+    pass
+
+
+def _load_expense_claims(employee_id: str) -> list[dict]:
+    """Load and filter expense claims for one employee, sorted by expense_date descending.
+    
+    Reads data/expense_claims.csv, filters to the given employee_id, converts amounts
+    to integers, and sorts by expense_date (most recent first).
+    """
+    claims_file = Path(__file__).parent.parent / "data" / "expense_claims.csv"
+    claims = []
+    
+    with open(claims_file, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            if row["employee_id"] == employee_id:
+                # Convert amount from string to integer
+                row["amount"] = int(row["amount"])
+                claims.append(row)
+    
+    # Sort by expense_date descending (newest first)
+    claims.sort(key=lambda c: c["expense_date"], reverse=True)
+    return claims
+
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+    
+    Input: None. This tool takes no arguments. The employee is identified from the system context.
+    
+    Returns: A JSON list of the asker's expense claims, sorted by expense_date (most recent first).
+    Each claim has these fields:
+    - claim_id: string, the unique claim ID (e.g. "EXP-0033")
+    - employee_id: string, the employee's ID (e.g. "E017")
+    - expense_date: string in YYYY-MM-DD format, when the expense occurred
+    - vendor: string, where the expense was made
+    - category: string, the expense type (e.g. "meal", "local_conveyance", "client_entertainment")
+    - amount: integer, the amount in rupees
+    - status: string, approval status ("pending" or "approved")
+    - decided_by: string, who approved it (may be empty for pending claims)
+    - submitted_on: string in YYYY-MM-DD format, when the claim was submitted
+    
+    If the employee has no claims, returns an empty list [].
+    """
+    asker_id = getattr(ctx.request_context.meta, "asker_id", None)
+    if asker_id is None:
+        raise ValueError("No asker ID provided")
+    
+    logger.info("get_my_expense_claims called by %s", asker_id)
+    
+    claims = _load_expense_claims(asker_id)
+    return json.dumps(claims, ensure_ascii=False)
