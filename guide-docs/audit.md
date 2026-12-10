@@ -112,3 +112,32 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 4: deciding a claim in code\"."
 **Done:** Implemented decide_claim() with all three rules. All 11 unit tests pass, all 43 tests pass, end-to-end test shows AUTO-001 approval, check.py passes all 8 checks.
 **Decision:** Proceeding to Finish stage with git operations.
+
+
+## Finish, 2026-12-10T11:06:44Z
+**Student said:** Requested git add -A, key check, show staged files, and commit.
+**Done:** 
+- Key check with `git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_"` found no keys (exit code 1, no matches)
+- Staged files: claim_rules.py and 6 guide-docs files
+- Committed with message "Module 4: deciding a claim in code" (commit 8bcd864)
+- Working directory is clean
+**Decision:** Module 4 complete. The decide_claim() function enforces three finance rules in pure Python code that cannot be fooled by malicious receipt text.
+
+## Summary
+
+**What was built:** 
+- `decide_claim()` in `claim_rules.py`: a pure function that decides expense claims using three rules (FIN-001 meal limit by grade, FIN-003 30-day deadline, FIN-008 duplicate detection)
+- Duplicate detection uses O(N) set-building + O(1) lookup for performance with many earlier claims
+- Conservative approval: anything unclear goes to manager_review, never to approval
+
+**Tests passed:**
+- All 11 unit tests in test_module4.py
+- All 43 tests including earlier modules (no regression)
+- End-to-end test: RC-14 filed as E012 approved with AUTO-001
+- All 8 checks in check.py passed
+
+**Files changed:**
+- claim_rules.py (implementation)
+- 6 guide-docs files (audit trail and planning documents)
+
+**Module 4 complete.**
